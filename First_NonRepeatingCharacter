@@ -1,0 +1,20 @@
+def first_non_repeat(s):
+  seen_dict = {}
+  char_index = {}
+  for i,ch in enumerate(s):
+    if ch in seen_dict:
+      seen_dict[ch] += 1
+      char_index[ch].append(i)
+    else:
+      print("ch: ",ch)
+      seen_dict[ch] = 1
+      char_index[ch] = [i]
+
+  for k,v in seen_dict.items():
+    if v == 1:
+      return char_index[k]
+
+  return -1
+
+print(first_non_repeat("leetcode"))
+      
