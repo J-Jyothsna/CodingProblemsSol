@@ -18,3 +18,19 @@ def first_non_repeat(s):
 
 print(first_non_repeat("leetcode"))
       
+
+
+
+#or a easy method:
+
+def first_non_repeat(s):
+    seen_dict = {}
+
+    for ch in s:
+        seen_dict[ch] = seen_dict.get(ch, 0) + 1
+
+    for i, ch in enumerate(s):
+        if seen_dict[ch] == 1:
+            return i
+
+    return -1
