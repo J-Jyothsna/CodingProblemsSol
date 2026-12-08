@@ -1,0 +1,17 @@
+def topK_frequency(arr,t):
+  freq_dict = {}
+  for i in arr:
+    if i in freq_dict:
+      freq_dict[i] += 1
+
+    else:
+      freq_dict[i] = 1
+
+  freq_dict = dict(sorted(freq_dict.items()),key =lambda item:items[1],reverse = True)
+
+  final = list(freq_dict.keys())[:t]
+
+  return final
+
+print(topK_frequency([1, 1, 1, 2, 2, 3],2))
+      
