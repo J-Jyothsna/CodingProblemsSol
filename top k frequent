@@ -1,0 +1,23 @@
+class Solution:
+    def topKFrequent(self, nums: List[int], k: int) -> List[int]:
+        seen_dict = {}
+        result = []
+        for num in nums:
+            if num in seen_dict:
+                seen_dict[num] += 1
+
+            else:
+                seen_dict[num] = 1
+        # print(seen_dict)
+        buckets = [[] for _ in range(len(nums) + 1)]
+
+        for num, freq in seen_dict.items():
+            buckets[freq].append(num)
+
+        # print("Buckets: ",buckets)
+        # print(len(buckets))
+        for b in range(len(buckets) -1 ,0,-1):
+            for num in buckets[b]:
+                result.append(num)
+                if len(result) == k:
+                    return result
