@@ -1,0 +1,26 @@
+import numpy as np
+
+def similarity_search(query, documents, top_k=2):
+    # Your implementation
+    fin_arr = []
+    q1 = np.linalg.norm(query)
+    for doc,val in documents.items():
+        dot1 = np.linalg.norm(val)
+
+        similarity = np.dot(val,query)/(dot1 * q1)
+        fin_arr.append((doc,float(similarity)))
+
+    fin_arr.sort(key= lambda x:x[1] , reverse = True)
+    print("FF: ",fin_arr)
+    return fin_arr[:top_k]
+
+if __name__ == "__main__":
+    query = np.array([1, 2])
+
+    documents = {
+        "doc1": np.array([2, 4]),
+        "doc2": np.array([2, 1]),
+        "doc3": np.array([-1, -2]),
+        "doc4": np.array([3, 5])
+    }
+    print(similarity_search(query,documents))
